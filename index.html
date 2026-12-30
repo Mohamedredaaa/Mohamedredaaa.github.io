@@ -301,8 +301,8 @@
                 <div class="milestone-item">
                   <span class="milestone-dot"></span>
                   <div>
-                    <div class="milestone-title">Huawei North Africa Finalist</div>
-                    <div class="milestone-sub">Developer Competition Regional Finals</div>
+                    <div class="milestone-title">Huawei Outstanding Performance Award</div>
+                    <div class="milestone-sub">Top Teams in Egypt &amp; Northern Africa (Enjaz)</div>
                   </div>
                 </div>
                 <div class="milestone-item">
@@ -344,8 +344,8 @@
                 <div class="milestone-item" aria-hidden="true">
                   <span class="milestone-dot"></span>
                   <div>
-                    <div class="milestone-title">Huawei North Africa Finalist</div>
-                    <div class="milestone-sub">Developer Competition Regional Finals</div>
+                    <div class="milestone-title">Huawei Outstanding Performance Award</div>
+                    <div class="milestone-sub">Top Teams in Egypt &amp; Northern Africa (Enjaz)</div>
                   </div>
                 </div>
                 <div class="milestone-item" aria-hidden="true">
@@ -640,18 +640,41 @@
       <div class="container">
         <h2 class="section-heading" id="awards-heading">Awards &amp; milestones<span class="accent-dot" aria-hidden="true"></span></h2>
 
-        <div class="awards-list">
-          <div class="award-row">
+        <!-- Featured Stage Recognition: Huawei Developer Competition 2024 -->
+        <div class="award-feature">
+          <div class="award-feature-head">
             <div class="award-left">
-              <span class="award-mark mono">HW</span>
+              <span class="award-mark award-mark-accent mono">HW</span>
               <div>
-                <div class="award-title">Finalist, North Africa</div>
-                <div class="award-sub">Huawei Developer Competition</div>
+                <div class="award-title">Outstanding Performance Award · Top Teams in Egypt &amp; Northern Africa</div>
+                <div class="award-sub">
+                  Huawei Developer Competition 2024 · Team
+                  <a class="underline-link" href="https://github.com/Mohamedredaaa/Enjaz" target="_blank" rel="noopener">Enjaz</a>
+                </div>
               </div>
             </div>
             <div class="award-year mono">2024</div>
           </div>
 
+          <div class="award-gallery">
+            <button class="award-photo" type="button" data-lightbox-src="assets/huawei-award.jpg" data-lightbox-caption="Receiving the Outstanding Performance Award on stage — Huawei Developer Competition 2024 Northern Africa">
+              <img src="assets/huawei-award.jpg" alt="Mohamed Reda Amer accepting the Huawei Developer Competition 2024 Outstanding Performance Award on stage" loading="lazy" width="600" height="400" />
+              <span class="photo-caption">Award Speech · Huawei Stage</span>
+            </button>
+
+            <button class="award-photo" type="button" data-lightbox-src="assets/huawei-stage.jpg" data-lightbox-caption="Presenting Enjaz (The Future of Car Ownership Transfer) at Huawei Developer Competition 2024 Northern Africa">
+              <img src="assets/huawei-stage.jpg" alt="Presenting Enjaz live on stage at Huawei Developer Competition 2024 Northern Africa" loading="lazy" width="600" height="400" />
+              <span class="photo-caption">Enjaz Live Pitch · Northern Africa Finals</span>
+            </button>
+
+            <button class="award-photo" type="button" data-lightbox-src="assets/huawei-ceremony.jpg" data-lightbox-caption="Team Enjaz honored among the top teams in Egypt & Northern Africa — Outstanding Performance Awards">
+              <img src="assets/huawei-ceremony.jpg" alt="Team Enjaz winners ceremony at Huawei Developer Competition 2024 Outstanding Performance Awards" loading="lazy" width="600" height="400" />
+              <span class="photo-caption">Outstanding Performance · Team Enjaz</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="awards-list">
           <div class="award-row">
             <div class="award-left">
               <span class="award-mark mono">#3</span>
@@ -765,6 +788,15 @@
       <polyline points="3 9 7 5 11 9" />
     </svg>
   </button>
+
+  <!-- Native Minimalist Photo Lightbox -->
+  <dialog class="photo-lightbox" id="photo-lightbox" closedby="any" aria-labelledby="lb-caption">
+    <div class="lb-head">
+      <p class="lb-caption" id="lb-caption"></p>
+      <button class="lb-close" id="lb-close" type="button" autofocus aria-label="Close photo">Close</button>
+    </div>
+    <img class="lb-img" id="lb-img" src="" alt="" />
+  </dialog>
 
   <script src="assets/main.js"></script>
 </body>

@@ -457,6 +457,34 @@
     }
   }
 
+  /* =========================================================
+   * 8. MINIMALIST PHOTO LIGHTBOX (AWARDS GALLERY)
+   * ========================================================= */
+  const lightbox = document.getElementById('photo-lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCaption = document.getElementById('lb-caption');
+  const lbClose = document.getElementById('lb-close');
+
+  if (lightbox && lbImg && lbCaption) {
+    document.querySelectorAll('[data-lightbox-src]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.getAttribute('data-lightbox-src') || '';
+        const cap = btn.getAttribute('data-lightbox-caption') || '';
+        lbImg.alt = cap;
+        lbCaption.textContent = cap;
+        if (typeof lightbox.showModal === 'function') lightbox.showModal();
+        else lightbox.setAttribute('open', '');
+      });
+    });
+
+    if (lbClose) {
+      lbClose.addEventListener('click', () => {
+        if (typeof lightbox.close === 'function') lightbox.close();
+        else lightbox.removeAttribute('open');
+      });
+    }
+  }
+
   // Initial scroll sync after all section bindings are initialized
   onScrollUpdate();
 })();
