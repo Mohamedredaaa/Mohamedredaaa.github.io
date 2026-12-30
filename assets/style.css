@@ -148,10 +148,22 @@ button { font-family: inherit; }
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  margin-inline-start: -6px;
+  margin-inline-start: -4px;
   transition: transform var(--dur-fast) var(--ease-out-expo);
 }
-.brand-mark:hover { transform: scale(1.06); }
+.brand-mark:hover { transform: scale(1.07); }
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+.brand-logo-sm {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
 .header-right {
   display: inline-flex;
   align-items: center;
@@ -1057,7 +1069,13 @@ button { font-family: inherit; }
   border-color: rgba(255, 255, 255, 0.35);
   transform: scale(1.04);
 }
-.tl-badge-mo { background: #141414; border-color: rgba(222, 94, 145, 0.45); }
+.tl-badge-mo { background: #000000; border-color: rgba(222, 94, 145, 0.45); }
+.tl-badge-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
 .tl-badge-ac { background: #161E29; border-color: rgba(255, 255, 255, 0.22); }
 .tl-badge-sic { background: #1428A0; border-color: rgba(255, 255, 255, 0.22); }
 .tl-badge-iti { background: #8B1E24; border-color: rgba(255, 255, 255, 0.22); }
@@ -1659,8 +1677,9 @@ html[dir="rtl"] .mono { direction: ltr; unicode-bidi: isolate; }
 }
 
 @media (max-width: 767px) {
-  .site-header { padding: 16px; }
+  .site-header { padding: 14px 16px; }
   .brand-mark svg { width: 24px; height: 24px; }
+  .brand-logo { width: 34px; height: 34px; }
   .loc-city { font-size: 12px; }
   .loc-meta { font-size: 12px; }
 
