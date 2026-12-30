@@ -532,22 +532,8 @@
       }
     }
 
-    // Initialize Mohamed's cursor and two responsive starter wireframe shapes
+    // Initialize Mohamed's cursor on a clean empty dot-grid canvas
     const initSize = getStageSize();
-    const starter1 = document.createElement('div');
-    starter1.className = 'pg-shape';
-    starter1.style.left = '36%';
-    starter1.style.top = '56%';
-    starter1.innerHTML = SHAPE_SVGS.square;
-    pgLayer.appendChild(starter1);
-
-    const starter2 = document.createElement('div');
-    starter2.className = 'pg-shape';
-    starter2.style.left = '60%';
-    starter2.style.top = '44%';
-    starter2.innerHTML = SHAPE_SVGS.circle;
-    pgLayer.appendChild(starter2);
-
     setBotPos(initSize.w * 0.72, initSize.h * 0.64);
     scheduleIdlePatrol();
 
