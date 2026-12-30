@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=4" />
+  <link rel="stylesheet" href="assets/style.css?v=5" />
 
   <script type="application/ld+json">
   {
@@ -704,25 +704,35 @@
 
           <div class="edu-row">
             <div>
-              <div class="edu-title">Cybersecurity Fundamentals &amp; UML Modeling</div>
-              <div class="edu-org">Cisco Networking Academy (2021) · Udemy Software Modeling</div>
+              <div class="edu-title">UML &amp; Software Modeling for Engineers</div>
+              <div class="edu-org">Udemy · Software Architecture &amp; Diagrams</div>
             </div>
-            <div class="edu-year mono">2021–2022</div>
+            <div class="edu-year mono">2022</div>
+          </div>
+
+          <div class="edu-row">
+            <div>
+              <div class="edu-title">Cybersecurity Fundamentals</div>
+              <div class="edu-org">Cisco Networking Academy</div>
+            </div>
+            <div class="edu-year mono">2021</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE (Alternating Centered Vertical Timeline) -->
+    <!-- EXPERIENCE (Exact diegovz.com Centered Badges + Scroll-Filled White Beam + Card Pointers) -->
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="container">
         <h2 class="section-heading" id="experience-heading">Experience<span class="accent-dot" aria-hidden="true"></span></h2>
 
-        <div class="timeline">
-          <div class="timeline-line" aria-hidden="true"></div>
+        <div class="timeline" id="experience-timeline">
+          <div class="timeline-line" aria-hidden="true">
+            <div class="timeline-line-fill" id="timeline-line-fill"></div>
+          </div>
 
-          <!-- Entry 1 (Card Left, Meta Right) -->
-          <div class="tl-row">
+          <!-- Entry 1 (Card Left, Brand Square on Center Spine, Meta Right) -->
+          <div class="tl-row is-active">
             <div class="tl-card-col">
               <div class="tl-card">
                 <h3 class="tl-role">Forward Deployed Engineer (FDE) &amp; Product Systems Lead</h3>
@@ -738,17 +748,21 @@
                 </div>
               </div>
             </div>
-            <div class="tl-center-col"><span class="tl-dot is-current"></span></div>
-            <div class="tl-meta-col">
-              <div class="tl-badge mono">MO</div>
-              <div>
-                <div class="tl-company">Independent Products</div>
-                <div class="tl-dates mono">2025–Currently</div>
+            <div class="tl-center-col">
+              <div class="tl-badge tl-badge-mo" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                  <rect x="6" y="6" width="22" height="22" fill="#FFFFFF" />
+                  <rect x="2" y="2" width="22" height="22" fill="#DE5E91" />
+                </svg>
               </div>
+            </div>
+            <div class="tl-meta-col">
+              <div class="tl-company">Independent Products</div>
+              <div class="tl-dates mono">2025–Currently</div>
             </div>
           </div>
 
-          <!-- Entry 2 (Meta Left, Card Right) -->
+          <!-- Entry 2 (Meta Left, Brand Square on Center Spine, Card Right) -->
           <div class="tl-row tl-reverse">
             <div class="tl-card-col">
               <div class="tl-card">
@@ -760,17 +774,16 @@
                 </ul>
               </div>
             </div>
-            <div class="tl-center-col"><span class="tl-dot"></span></div>
+            <div class="tl-center-col">
+              <div class="tl-badge tl-badge-ac mono" aria-hidden="true">AC</div>
+            </div>
             <div class="tl-meta-col">
-              <div class="tl-badge mono">AC</div>
-              <div>
-                <div class="tl-company">Aman Car Center · KSA</div>
-                <div class="tl-dates mono">2023–2025</div>
-              </div>
+              <div class="tl-company">Aman Car Center · KSA</div>
+              <div class="tl-dates mono">2023–2025</div>
             </div>
           </div>
 
-          <!-- Entry 3 (Card Left, Meta Right) -->
+          <!-- Entry 3 (Card Left, Brand Square on Center Spine, Meta Right) -->
           <div class="tl-row">
             <div class="tl-card-col">
               <div class="tl-card">
@@ -784,17 +797,16 @@
                 </div>
               </div>
             </div>
-            <div class="tl-center-col"><span class="tl-dot"></span></div>
+            <div class="tl-center-col">
+              <div class="tl-badge tl-badge-sic mono" aria-hidden="true">SIC</div>
+            </div>
             <div class="tl-meta-col">
-              <div class="tl-badge mono">SIC</div>
-              <div>
-                <div class="tl-company">Samsung Innovation Campus</div>
-                <div class="tl-dates mono">Jul–Oct 2024</div>
-              </div>
+              <div class="tl-company">Samsung Innovation Campus</div>
+              <div class="tl-dates mono">Jul–Oct 2024</div>
             </div>
           </div>
 
-          <!-- Entry 4 (Meta Left, Card Right) -->
+          <!-- Entry 4 (Meta Left, Brand Square on Center Spine, Card Right) -->
           <div class="tl-row tl-reverse">
             <div class="tl-card-col">
               <div class="tl-card">
@@ -805,13 +817,12 @@
                 </ul>
               </div>
             </div>
-            <div class="tl-center-col"><span class="tl-dot"></span></div>
+            <div class="tl-center-col">
+              <div class="tl-badge tl-badge-iti mono" aria-hidden="true">ITI</div>
+            </div>
             <div class="tl-meta-col">
-              <div class="tl-badge mono">ITI</div>
-              <div>
-                <div class="tl-company">Information Technology Institute</div>
-                <div class="tl-dates mono">Jul–Sep 2023</div>
-              </div>
+              <div class="tl-company">Information Technology Institute</div>
+              <div class="tl-dates mono">Jul–Sep 2023</div>
             </div>
           </div>
         </div>
@@ -1031,11 +1042,20 @@
   <!-- Global Signature Overlays -->
   <div class="bottom-fade-overlay" aria-hidden="true"></div>
 
-  <!-- Floating Mini Audio Pill (appears only when audio plays and Slot 5 is out of view) -->
+  <!-- Bottom-Centered Frosted Glass Floating Audio Pill (exact diegovz.com pill) -->
   <div class="floating-player" id="floating-player" hidden>
-    <span class="fp-dot"></span>
-    <span class="fp-title">Deep Work · Ambient Synth</span>
-    <button class="fp-btn" id="fp-toggle" type="button" aria-label="Toggle audio">Pause</button>
+    <button class="fp-close" id="fp-close" type="button" aria-label="Stop and close audio player">&times;</button>
+    <div class="fp-center">
+      <div class="fp-title">Samsung Talk · Deep Work Synth</div>
+      <div class="fp-track-row">
+        <div class="fp-bar"><div class="fp-progress" id="fp-progress"></div></div>
+        <span class="fp-time mono" id="fp-time">0:00</span>
+      </div>
+    </div>
+    <button class="fp-play-btn" id="fp-toggle" type="button" aria-label="Play or pause ambient audio">
+      <svg id="fp-icon-play" width="13" height="13" viewBox="0 0 14 14" fill="#000" hidden><polygon points="3,1.5 12.5,7 3,12.5"/></svg>
+      <svg id="fp-icon-pause" width="13" height="13" viewBox="0 0 14 14" fill="#000"><rect x="2.5" y="2" width="3" height="10"/><rect x="8.5" y="2" width="3" height="10"/></svg>
+    </button>
   </div>
 
   <!-- Circular Scroll-Progress Back-to-Top Ring -->
@@ -1058,6 +1078,6 @@
     <img class="lb-img" id="lb-img" src="" alt="" />
   </dialog>
 
-  <script src="assets/main.js?v=4"></script>
+  <script src="assets/main.js?v=5"></script>
 </body>
 </html>

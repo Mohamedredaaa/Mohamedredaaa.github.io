@@ -34,16 +34,33 @@
     .catch(() => {});
 
   /* =========================================================
-   * 2. HEADER SCROLL GLASS + CIRCULAR SCROLL PROGRESS RING
+   * 2. HEADER SCROLL GLASS + EXPERIENCE TIMELINE FILL + RING
    * ========================================================= */
   const header = document.getElementById('site-header');
   const backTopBtn = document.getElementById('back-to-top');
   const progressRing = document.getElementById('progress-ring');
   const ringCircumference = 2 * Math.PI * 25;
+  const expTimeline = document.getElementById('experience-timeline');
+  const expLineFill = document.getElementById('timeline-line-fill');
+  const expRows = expTimeline ? Array.from(expTimeline.querySelectorAll('.tl-row')) : [];
 
   if (progressRing) {
     progressRing.style.strokeDasharray = `${ringCircumference}`;
     progressRing.style.strokeDashoffset = `${ringCircumference}`;
+  }
+
+  function updateExperienceTimeline() {
+    if (!expTimeline || !expLineFill) return;
+    const rect = expTimeline.getBoundingClientRect();
+    const triggerY = window.innerHeight * 0.56;
+    const progress = Math.max(0.14, Math.min(1, (triggerY - rect.top) / Math.max(1, rect.height)));
+    expLineFill.style.transform = `scaleY(${progress.toFixed(4)})`;
+
+    expRows.forEach((row, idx) => {
+      const r = row.getBoundingClientRect();
+      const rowMid = r.top + r.height * 0.45;
+      row.classList.toggle('is-active', idx === 0 || rowMid <= triggerY + 24);
+    });
   }
 
   function onScrollUpdate() {
@@ -59,6 +76,7 @@
       backTopBtn.classList.toggle('is-visible', y > 240);
     }
 
+    updateExperienceTimeline();
     updateFloatingPlayerVisibility();
   }
 
@@ -217,17 +235,24 @@
   const audioProgressEl = document.getElementById('audio-progress');
   const floatingPlayer = document.getElementById('floating-player');
   const fpToggle = document.getElementById('fp-toggle');
+  const fpClose = document.getElementById('fp-close');
+  const fpProgressEl = document.getElementById('fp-progress');
+  const fpTimeEl = document.getElementById('fp-time');
+  const fpIconPlay = document.getElementById('fp-icon-play');
+  const fpIconPause = document.getElementById('fp-icon-pause');
   const slot5 = document.querySelector('.slot-5');
 
   let audioCtx = null;
   let audioNodes = null;
   let isPlaying = false;
+  let hasPlayedOnce = false;
+  let pillDismissed = false;
   let elapsedSec = 0;
   let audioTimer = null;
 
   function updateFloatingPlayerVisibility() {
     if (!floatingPlayer || !slot5) return;
-    if (!isPlaying) {
+    if (!hasPlayedOnce || pillDismissed) {
       floatingPlayer.hidden = true;
       return;
     }
@@ -278,30 +303,61 @@
     audioNodes = null;
   }
 
-  function toggleAudio() {
-    isPlaying = !isPlaying;
+  function syncAudioUI() {
     if (iconPlay) iconPlay.hidden = isPlaying;
     if (iconPause) iconPause.hidden = !isPlaying;
-    if (fpToggle) fpToggle.textContent = isPlaying ? 'Pause' : 'Play';
+    if (fpIconPlay) fpIconPlay.hidden = isPlaying;
+    if (fpIconPause) fpIconPause.hidden = !isPlaying;
+    const m = Math.floor(elapsedSec / 60);
+    const s = String(elapsedSec % 60).padStart(2, '0');
+    const timeStr = `${m}:${s}`;
+    const pctStr = `${(elapsedSec / 180) * 100}%`;
+    if (audioTimeEl) audioTimeEl.textContent = timeStr;
+    if (audioProgressEl) audioProgressEl.style.width = pctStr;
+    if (fpTimeEl) fpTimeEl.textContent = timeStr;
+    if (fpProgressEl) fpProgressEl.style.width = pctStr;
+  }
 
+  function toggleAudio() {
+    isPlaying = !isPlaying;
     if (isPlaying) {
+      hasPlayedOnce = true;
+      pillDismissed = false;
       startAmbientAudio();
       audioTimer = setInterval(() => {
         elapsedSec = (elapsedSec + 1) % 180;
-        const m = Math.floor(elapsedSec / 60);
-        const s = String(elapsedSec % 60).padStart(2, '0');
-        if (audioTimeEl) audioTimeEl.textContent = `${m}:${s}`;
-        if (audioProgressEl) audioProgressEl.style.width = `${(elapsedSec / 180) * 100}%`;
+        syncAudioUI();
       }, 1000);
     } else {
       stopAmbientAudio();
       clearInterval(audioTimer);
     }
+    syncAudioUI();
     updateFloatingPlayerVisibility();
   }
 
+  function bindScrubber(barEl) {
+    if (!barEl) return;
+    barEl.addEventListener('click', (e) => {
+      const rect = barEl.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      elapsedSec = Math.round(frac * 180);
+      syncAudioUI();
+    });
+  }
+
+  bindScrubber(document.querySelector('.audio-bar-wrap'));
+  bindScrubber(document.querySelector('.fp-bar'));
+
   if (playBtn) playBtn.addEventListener('click', toggleAudio);
   if (fpToggle) fpToggle.addEventListener('click', toggleAudio);
+  if (fpClose) {
+    fpClose.addEventListener('click', () => {
+      if (isPlaying) toggleAudio();
+      pillDismissed = true;
+      updateFloatingPlayerVisibility();
+    });
+  }
 
   /* =========================================================
    * 6. BENTO SLOT 7: INTERACTIVE FIGMA-STYLE SHAPE PLAYGROUND
