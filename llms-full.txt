@@ -2,7 +2,7 @@
 
 ## Identity & Location
 - **Full Name:** Mohamed Reda Amer (`محمد رضا عامر`)
-- **Primary Title:** Forward Deployed Engineer (FDE) — AI, Software, Mobile & Data Systems
+- **Primary Title:** Forward Deployed Engineer (FDE) — AI, Software, Mobile, Data & Marketing Analytics Systems
 - **Current Base:** Buraydah, Al-Qassim, Saudi Arabia (`26.3260°N, 43.9750°E`, `GMT+3`)
 - **Regions Served:** Saudi Arabia (Buraydah, Al-Qassim, Riyadh, Jeddah), Egypt, MENA, and Worldwide Remote
 - **Languages:** Arabic (Native), English (Professional Working Proficiency)
