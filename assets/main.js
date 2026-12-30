@@ -361,10 +361,13 @@
 
   /* =========================================================
    * 6. BENTO SLOT 7: INTERACTIVE FIGMA-STYLE SHAPE PLAYGROUND
+   *    (Mohamed's pink cursor grabs any Guest-placed shape and
+   *     drags it upward or downward right out of the frame!)
    * ========================================================= */
   const pgStage = document.getElementById('playground-stage');
   const pgLayer = document.getElementById('pg-shapes-layer');
   const pgGuest = document.getElementById('pg-guest-cursor');
+  const pgBot = document.getElementById('pg-bot-cursor');
 
   if (pgStage && pgLayer) {
     const SHAPE_SVGS = {
@@ -374,30 +377,208 @@
       star: '<svg viewBox="0 0 54 54" width="54" height="54" fill="none"><polygon points="27,4 33.5,19.5 50,21 37.5,32 41.2,48.5 27,39.8 12.8,48.5 16.5,32 4,21 20.5,19.5" stroke="#DE5E91" stroke-width="1.2"/></svg>'
     };
 
-    function spawnShape(kind, xPct, yPct) {
-      if (pgLayer.children.length >= 14) {
-        pgLayer.firstElementChild.remove();
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stealQueue = [];
+    let selectedKind = 'square';
+    let botX = 0;
+    let botY = 0;
+    let botBusy = false;
+    let idleTimer = null;
+    let activeRaf = null;
+
+    function getStageSize() {
+      const r = pgStage.getBoundingClientRect();
+      return { w: Math.max(240, r.width), h: Math.max(180, r.height) };
+    }
+
+    function setBotPos(x, y) {
+      botX = x;
+      botY = y;
+      if (pgBot) {
+        pgBot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      }
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function animateBotTo(targetX, targetY, duration, easeFn, carryShape, onDone) {
+      if (activeRaf) cancelAnimationFrame(activeRaf);
+      const startX = botX;
+      const startY = botY;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const rawT = Math.min(1, (now - startTime) / Math.max(1, duration));
+        const t = easeFn(rawT);
+        const curX = startX + (targetX - startX) * t;
+        const curY = startY + (targetY - startY) * t;
+        setBotPos(curX, curY);
+        if (carryShape && carryShape.el.isConnected) {
+          carryShape.x = curX;
+          carryShape.y = curY;
+          carryShape.el.style.left = `${curX.toFixed(1)}px`;
+          carryShape.el.style.top = `${curY.toFixed(1)}px`;
+        }
+        if (rawT < 1) {
+          activeRaf = requestAnimationFrame(tick);
+        } else {
+          activeRaf = null;
+          if (onDone) onDone();
+        }
+      }
+      activeRaf = requestAnimationFrame(tick);
+    }
+
+    function scheduleIdlePatrol() {
+      if (reducedMotion || botBusy || stealQueue.length > 0) return;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        if (botBusy || stealQueue.length > 0) return;
+        const { w, h } = getStageSize();
+        const tx = w * (0.42 + Math.random() * 0.42);
+        const ty = h * (0.28 + Math.random() * 0.48);
+        animateBotTo(tx, ty, 1900, easeInOutCubic, null, scheduleIdlePatrol);
+      }, 1200 + Math.random() * 1400);
+    }
+
+    function processStealQueue() {
+      if (reducedMotion || botBusy || stealQueue.length === 0) return;
+      const target = stealQueue.shift();
+      if (!target || !target.el.isConnected) {
+        processStealQueue();
+        return;
+      }
+
+      botBusy = true;
+      clearTimeout(idleTimer);
+
+      // Pause briefly so Guest sees the shape pop in before Mohamed swoops in
+      setTimeout(() => {
+        if (!target.el.isConnected) {
+          botBusy = false;
+          processStealQueue();
+          return;
+        }
+        const { w, h } = getStageSize();
+        const dist = Math.hypot(target.x - botX, target.y - botY);
+        const approachDur = Math.max(300, Math.min(540, dist * 1.15));
+
+        // 1. Swoop straight onto the Guest's shape
+        animateBotTo(target.x, target.y, approachDur, easeOutCubic, null, () => {
+          if (!target.el.isConnected) {
+            botBusy = false;
+            processStealQueue();
+            return;
+          }
+          // 2. Grab it with pink Figma selection outline
+          target.el.classList.add('is-grabbed');
+          if (pgBot) pgBot.classList.add('is-grabbing');
+
+          setTimeout(() => {
+            // 3. Drag it cleanly UP or DOWN out of the frame
+            const goUp = Math.random() < 0.5;
+            const exitY = goUp ? -74 : h + 74;
+            const driftX = (Math.random() - 0.5) * 90;
+            const exitX = Math.max(44, Math.min(w - 84, target.x + driftX));
+
+            animateBotTo(exitX, exitY, 640, easeInOutCubic, target, () => {
+              // 4. Toss it out of the DOM once past the frame edge
+              if (target.el.isConnected) target.el.remove();
+              if (pgBot) pgBot.classList.remove('is-grabbing');
+
+              if (stealQueue.length > 0) {
+                botBusy = false;
+                processStealQueue();
+              } else {
+                // Return smoothly inside the visible frame ready for the next shape
+                const restX = Math.max(64, Math.min(w - 108, exitX + (Math.random() - 0.5) * 80));
+                const restY = goUp ? h * 0.34 : h * 0.64;
+                animateBotTo(restX, restY, 560, easeOutCubic, null, () => {
+                  botBusy = false;
+                  if (stealQueue.length > 0) {
+                    processStealQueue();
+                  } else {
+                    scheduleIdlePatrol();
+                  }
+                });
+              }
+            });
+          }, 140);
+        });
+      }, 280);
+    }
+
+    function spawnShapePx(kind, xPx, yPx, isGuestShape) {
+      if (pgLayer.children.length >= 16) {
+        const removable = Array.from(pgLayer.children).find(n => !n.classList.contains('is-grabbed'));
+        if (removable) removable.remove();
       }
       const el = document.createElement('div');
       el.className = 'pg-shape';
-      el.style.left = `${xPct}%`;
-      el.style.top = `${yPct}%`;
+      el.style.left = `${xPx.toFixed(1)}px`;
+      el.style.top = `${yPx.toFixed(1)}px`;
       el.innerHTML = SHAPE_SVGS[kind] || SHAPE_SVGS.square;
       pgLayer.appendChild(el);
+
+      if (isGuestShape && !reducedMotion) {
+        stealQueue.push({ el, x: xPx, y: yPx });
+        processStealQueue();
+      }
     }
 
-    // Seed two tasteful starter wireframe shapes
-    spawnShape('square', 36, 56);
-    spawnShape('circle', 60, 44);
+    // Initialize Mohamed's cursor and two responsive starter wireframe shapes
+    const initSize = getStageSize();
+    const starter1 = document.createElement('div');
+    starter1.className = 'pg-shape';
+    starter1.style.left = '36%';
+    starter1.style.top = '56%';
+    starter1.innerHTML = SHAPE_SVGS.square;
+    pgLayer.appendChild(starter1);
 
-    pgStage.querySelectorAll('.pg-tool').forEach(btn => {
+    const starter2 = document.createElement('div');
+    starter2.className = 'pg-shape';
+    starter2.style.left = '60%';
+    starter2.style.top = '44%';
+    starter2.innerHTML = SHAPE_SVGS.circle;
+    pgLayer.appendChild(starter2);
+
+    setBotPos(initSize.w * 0.72, initSize.h * 0.64);
+    scheduleIdlePatrol();
+
+    window.addEventListener('resize', () => {
+      if (botBusy) return;
+      const { w, h } = getStageSize();
+      setBotPos(Math.min(botX, w - 88), Math.min(botY, h - 36));
+    });
+
+    // Toolbar buttons spawn shapes that Mohamed immediately comes to grab & drag out
+    const toolBtns = Array.from(pgStage.querySelectorAll('.pg-tool'));
+    toolBtns.forEach(btn => {
       btn.addEventListener('click', e => {
         e.stopPropagation();
         const kind = btn.dataset.shape || 'square';
-        const x = 18 + Math.random() * 68;
-        const y = 26 + Math.random() * 58;
-        spawnShape(kind, x, y);
+        selectedKind = kind;
+        toolBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+        const { w, h } = getStageSize();
+        const x = w * (0.20 + Math.random() * 0.62);
+        const y = h * (0.30 + Math.random() * 0.48);
+        spawnShapePx(kind, x, y, true);
       });
+    });
+
+    // Clicking anywhere directly on the canvas also drops a shape for Mohamed to steal
+    pgStage.addEventListener('click', e => {
+      if (e.target.closest('.pg-toolbar')) return;
+      const r = pgStage.getBoundingClientRect();
+      const x = Math.max(34, Math.min(r.width - 34, e.clientX - r.left));
+      const y = Math.max(34, Math.min(r.height - 34, e.clientY - r.top));
+      spawnShapePx(selectedKind, x, y, true);
     });
 
     pgStage.addEventListener('pointerenter', () => {

@@ -894,7 +894,8 @@ button { font-family: inherit; }
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 .pg-tool:last-child { border-right: 0; }
-.pg-tool:hover {
+.pg-tool:hover,
+.pg-tool.is-active {
   background: var(--surface-hover);
   color: var(--text-pure);
 }
@@ -909,6 +910,15 @@ button { font-family: inherit; }
   height: 54px;
   transform: translate(-50%, -50%);
   animation: shapePop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: outline-color var(--dur-fast) ease;
+  outline: 1px solid transparent;
+  outline-offset: 4px;
+  will-change: left, top, transform;
+}
+.pg-shape.is-grabbed {
+  outline-color: var(--accent);
+  transform: translate(-50%, -50%) scale(1.06);
+  z-index: 8;
 }
 @keyframes shapePop {
   from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
@@ -923,9 +933,16 @@ button { font-family: inherit; }
   pointer-events: none;
 }
 .pg-bot-cursor {
-  right: 18%;
-  bottom: 18%;
-  animation: botRoam 9s ease-in-out infinite;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.pg-bot-cursor svg {
+  transition: transform 120ms ease;
+  transform-origin: top left;
+}
+.pg-bot-cursor.is-grabbing svg {
+  transform: scale(0.88);
 }
 .pg-bot-cursor span {
   margin-top: 9px;
@@ -934,11 +951,7 @@ button { font-family: inherit; }
   color: #000000;
   font-size: 12px;
   font-weight: 600;
-}
-@keyframes botRoam {
-  0%, 100% { transform: translate(0, 0); }
-  33% { transform: translate(-110px, -48px); }
-  66% { transform: translate(-45px, 14px); }
+  white-space: nowrap;
 }
 .pg-guest-cursor {
   opacity: 0;
