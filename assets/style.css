@@ -165,22 +165,22 @@ button { font-family: inherit; }
 }
 .ambient-cursor {
   position: absolute;
-  top: 16%;
-  right: 26%;
+  top: 15%;
+  left: calc(50% + 130px);
   z-index: 15;
   display: inline-flex;
+  flex-direction: column;
   align-items: flex-start;
   pointer-events: none;
-  animation: cursorDrift 11s ease-in-out infinite;
+  animation: cursorDrift 10s ease-in-out infinite;
 }
 .cursor-arrow {
   display: block;
-  transform: translate(2px, -2px);
+  margin-top: 2px;
+  margin-left: -12px;
 }
 .cursor-tag {
-  margin-top: 10px;
-  margin-left: 2px;
-  padding: 3px 10px;
+  padding: 4px 11px;
   background: var(--accent);
   color: #000000;
   font-size: 12px;
@@ -189,9 +189,8 @@ button { font-family: inherit; }
 }
 @keyframes cursorDrift {
   0%, 100% { transform: translate(0, 0); }
-  28% { transform: translate(34px, 22px); }
-  58% { transform: translate(-18px, 38px); }
-  82% { transform: translate(16px, -10px); }
+  35% { transform: translate(-18px, 14px); }
+  70% { transform: translate(12px, -8px); }
 }
 
 .hero-stage {
@@ -1388,7 +1387,7 @@ button { font-family: inherit; }
   .loc-meta { font-size: 12px; }
 
   .hero { padding: 88px 0 64px; min-height: 82vh; }
-  .ambient-cursor { right: 8%; top: 14%; }
+  .ambient-cursor { left: auto; right: 10%; top: 13%; }
   .hero-stage { min-height: 390px; }
   .hero-since, .hero-role { font-size: 18px; }
 
