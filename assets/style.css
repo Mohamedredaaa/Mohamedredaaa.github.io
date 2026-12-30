@@ -1011,6 +1011,9 @@ button { font-family: inherit; }
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
+.award-feature-next {
+  border-top: 0;
+}
 .award-feature-head {
   display: flex;
   align-items: center;
