@@ -140,7 +140,26 @@ button { font-family: inherit; }
   transition: transform 200ms ease;
 }
 .brand-mark:hover { transform: scale(1.06); }
+.header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
 .header-location { text-align: right; }
+.lang-switch {
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.lang-switch:hover {
+  color: var(--text-pure);
+  border-color: var(--border-hover);
+  background: var(--surface);
+}
 .loc-city {
   font-size: 14px;
   font-weight: 500;
@@ -1154,6 +1173,69 @@ button { font-family: inherit; }
   color: var(--text-muted);
   white-space: nowrap;
 }
+
+/* FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+.faq-row {
+  border-bottom: 1px solid var(--border);
+}
+.faq-row:first-child {
+  border-top: 1px solid var(--border);
+}
+.faq-q {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-pure);
+  cursor: pointer;
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.faq-row[open] .faq-q::after {
+  content: "−";
+  color: var(--accent);
+}
+.faq-a {
+  margin: 0 0 22px;
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* RTL Support for /ar/ mirror */
+html[dir="rtl"] body {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+}
+html[dir="rtl"] .header-location { text-align: left; }
+html[dir="rtl"] .ambient-cursor { align-items: flex-end; }
+html[dir="rtl"] .cursor-arrow { margin-left: 0; margin-right: 0; transform: translateX(-10px); }
+html[dir="rtl"] .hero-display { letter-spacing: 0; line-height: 1.15; }
+html[dir="rtl"] .section-heading { letter-spacing: 0; }
+html[dir="rtl"] .project-info { padding: 28px 18px 28px 44px; }
+html[dir="rtl"] .project-visual img {
+  mask-image: linear-gradient(270deg, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(270deg, #000 62%, transparent 100%);
+}
+html[dir="rtl"] .corner-arrow { right: auto; left: 22px; }
+html[dir="rtl"] .project-banner { padding: 26px 28px 26px 56px; }
+html[dir="rtl"] .tl-bullets li { padding-left: 0; padding-right: 16px; }
+html[dir="rtl"] .tl-bullets li::before { left: auto; right: 0; }
+html[dir="rtl"] .mono { direction: ltr; unicode-bidi: isolate; }
 
 /* FOOTER + TIC-TAC-TOE */
 .site-footer {
